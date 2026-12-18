@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>境外投资账户个税测算（通用版）· 使用说明</title>
+<style>
+:root{--ink:#1b2430;--muted:#5d6a79;--paper:#f6f2e9;--card:#fff;--line:#dde2e8;--accent:#0f5e58;--amber:#b45309;--soft:#f3efe4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:16px;line-height:1.78}
+.page{max-width:1040px;margin:0 auto;padding:26px 18px 70px}
+header{background:linear-gradient(135deg,#17222d,#263441 60%,#3d2c20);color:#fff;border-radius:18px;padding:32px 34px;box-shadow:0 12px 32px rgba(20,28,38,.16)}
+.kicker{font-size:12px;letter-spacing:.18em;color:#dbbd92;font-weight:700;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:8px 0 8px;font-weight:800;letter-spacing:-.01em}
+header p{color:#cbd5e0;margin:0;max-width:840px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:18px 0 4px;box-shadow:0 3px 12px rgba(28,36,48,.045)}
+.toc b{font-size:13px;color:var(--muted);letter-spacing:.08em}.toc ol{margin:6px 0 0 20px;padding:0;columns:2;column-gap:30px}.toc li{break-inside:avoid;margin:3px 0;font-size:14px}.toc a{color:var(--accent);text-decoration:none}
+h2{font-size:23px;margin:38px 0 10px;letter-spacing:-.01em;border-bottom:2px solid #d8d3c6;padding-bottom:8px;scroll-margin-top:14px}
+h3{font-size:17px;margin:22px 0 6px}p{margin:8px 0}.lead{font-size:16.5px;color:#344154}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;box-shadow:0 3px 12px rgba(28,36,48,.045);margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px}.mini b{display:block;font-size:15px;margin-bottom:3px}.mini span{font-size:13.5px;color:var(--muted)}
+.tip{border-left:4px solid var(--accent);background:#eef8f5;border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.warn{border-left:4px solid var(--amber);background:#fff7e9;border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.danger{border-left:4px solid #b91c1c;background:#fff2f1;border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.us{border-left:4px solid #c58a3a;background:#fff8ee;border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+th,td{padding:9px 11px;border-bottom:1px solid #edf0f3;vertical-align:top;text-align:left}th{background:#f7f4ec;font-size:13px;color:#3e4a58;font-weight:700}tr:last-child td{border-bottom:0}
+code{background:#f1eee5;border:1px solid #e0dacb;border-radius:4px;padding:1px 5px;font-size:13px}
+pre{background:#18212b;color:#e9eef4;border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.62;overflow:auto}
+pre .c{color:#9fb2c4}ul,ol{padding-left:22px}li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.step{flex:1 1 160px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:150px}.step b{display:block;font-size:13.5px;color:var(--accent)}.step span{font-size:12.8px;color:var(--muted);display:block;margin-top:3px;line-height:1.55}.arrow{align-self:center;color:#a89e8f;font-size:18px}
+.small{font-size:13px;color:var(--muted)}footer{margin-top:36px;padding-top:14px;border-top:1px solid #d8d3c6;color:#6b7280;font-size:13px}
+@media(max-width:760px){.page{padding:14px 10px 44px}header{padding:22px 18px}h1{font-size:25px}.toc ol{columns:1}.grid2,.grid3{grid-template-columns:1fr}h2{font-size:20px}table{font-size:12.8px}.arrow{display:none}}
+@media print{body{background:#fff;font-size:12px;line-height:1.55}.page{max-width:none;padding:0}header{box-shadow:none;border-radius:0}.card,.toc,.mini{box-shadow:none;break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body><div class="page">
+<header>
+  <div class="kicker">User Guide · Generic Workflow</div>
+  <h1>境外投资账户个税测算</h1>
+  <p>任意券商月结单 → 通用提取 → 带来源证据的台账 → 纯脚本计算 → 自包含 HTML。不预设券商模板；每个数字都有算式与出处。</p>
+</header>
+<div class="toc"><b>目录</b><ol>
+<li><a href="#s1">解决什么问题</a></li>
+<li><a href="#s2">适用与不适用</a></li>
+<li><a href="#s3">四步流程</a></li>
+<li><a href="#s4">通用提取</a></li>
+<li><a href="#s5">台账字段与证据</a></li>
+<li><a href="#s6">脚本计算口径</a></li>
+<li><a href="#s7">输出怎么读</a></li>
+<li><a href="#s8">美资券商 / CRS 提醒</a></li>
+<li><a href="#s9">零幻觉与隐私底线</a></li>
+<li><a href="#s10">限制与注意事项</a></li>
+<li><a href="#s11">快速开始</a></li>
+<li><a href="#s12">常见问题</a></li>
+</ol></div>
+
+<h2 id="s1">1. 解决什么问题</h2>
+<p class="lead">境外投资个税计算的真正难点不是背税率，而是：账单来自任意券商、格式各不相同、还可能加密；要手工拼出“已实现盈亏、股息税前金额、境外预扣税”；还要防止算错汇率、把亏损抵股息、混用两种盈亏互抵口径。</p>
+<div class="grid3">
+  <div class="mini"><b>不预设券商</b><span>不再维护“某家券商专用解析器”。任何能提取文本的 PDF 都走同一套通用提取，新增券商不需要改计算代码。</span></div>
+  <div class="mini"><b>计算交给脚本</b><span>人/AI 只负责从原文把原始金额抄进台账并附证据；盈亏、换汇、20% 税额、抵免、汇总全部由 Python 脚本计算并输出算式。</span></div>
+  <div class="mini"><b>可核验</b><span>台账每行强制 source_file / source_page / source_quote；HTML 每笔展示算式与证据；JSON/CSV 可逐项回查。</span></div>
+</div>
+
+<h2 id="s2">2. 适用与不适用</h2>
+<div class="grid2">
+  <div class="card"><h3 style="margin-top:0">适用</h3><ul>
+    <li>中国税收居民个人（全球所得）持有境外券商/银行投资账户；</li>
+    <li>有月结单 PDF，任意券商/银行、任意目录结构；可以是港股、美股、新加坡股、基金、期权等；</li>
+    <li>需要年度/阶段性境外所得的个人所得税测算、补税核对、股息利息核对；</li>
+    <li>需要同时看“全部境外账户年度盈亏合并”与“按国家/地区分别抵亏”两种结果。</li>
+  </ul></div>
+  <div class="card"><h3 style="margin-top:0">不适用</h3><ul>
+    <li>美国联邦/州税、遗产税/赠与税、香港利得税、新加坡税务申报；</li>
+    <li>境外不动产、虚拟货币、信托、合伙企业、经营所得；</li>
+    <li>综合所得（工资、劳务报酬等）年度汇算；</li>
+    <li>扫描图片型 PDF（当前无 OCR）；</li>
+    <li>没有账单/没有原始金额，只凭记忆或口头估计；</li>
+    <li>税务筹划、避税建议或税务法律意见。</li>
+  </ul></div>
+</div>
+
+<h2 id="s3">3. 四步流程</h2>
+<div class="flow">
+  <div class="step"><b>① 通用提取</b><span>递归找 PDF、尝试外部候选密码、逐页文本（带页码）、尽力提取表格、生成 manifest；不按券商模板解析交易。</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>② 逐笔归集</b><span>人/AI 读提取文本，把原始 proceeds / cost_basis / income / foreign_tax 填入台账并附来源引用。没有证据不入账。</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>③ 脚本计算</b><span>calc_tax.py 校验台账、重算盈亏/换汇/20%税/抵免/两口径汇总，生成校验与逐笔算式。</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>④ 交付 HTML</b><span>自包含报告（可离线/打印）+ result.json + 3 个审计 CSV；用户复核后再用于正式申报。</span></div>
+</div>
+<div class="tip"><b>为什么中间一定要台账？</b>通用提取不猜测“哪一行是买入、哪一行是股息”；这需要结合原文判断。把判断结果固化成可审计 CSV，比让脚本硬猜任意版式更可靠；计算层完全不依赖券商。</div>
+
+<h2 id="s4">4. 通用提取</h2>
+<pre><span class="c"># 密码只通过环境变量或外部 JSON 传入，不写入技能/报告/清单</span>
+export OVERSEAS_TAX_PDF_PASSWORDS="&lt;候选密码1&gt;,&lt;候选密码2&gt;"
+python scripts/extract_pdf.py "&lt;月结单目录&gt;" "&lt;提取输出目录&gt;"
+<span class="c"># 可选：--password-file /path/pw.json；--no-tables 跳过表格提取（更快）</span></pre>
+<ul>
+  <li><b>manifest.json</b>：每份 PDF 的页数、字符数、是否加密、`password_matched`（布尔，不记明文）、状态（`ok` / `duplicate` / `empty_text` / `password_failed` / `error`）、失败原因、重复来源、`us_broker_indicators`（通用美国监管词命中）。</li>
+  <li><b>text/*.txt</b>：逐页文本，以 `===== PAGE N =====` 分页；已做 NFKC 归一，兼容异体/CJK 兼容字。</li>
+  <li><b>tables/*__tables.csv</b>：尽力提取 PDF 表格为长表（source/page/table_no/row/col/text），仅辅助定位，不能替代原文核对。</li>
+  <li>跳过隐藏目录和非账单常见目录；重复内容 PDF 标记 duplicate；不猜券商、不猜交易。</li>
+</ul>
+
+<h2 id="s5">5. 台账字段与证据</h2>
+<p>从 <code>assets/ledger_template.csv</code> 复制一份填写。每行一笔已实现事件（卖出/平仓/股息/利息等）。<b>未卖出的持仓不录入。</b></p>
+<table>
+<thead><tr><th style="width:19%">字段</th><th style="width:12%">必填</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>是</td><td>唯一行号；重复会报错。</td></tr>
+<tr><td><code>account</code> / <code>broker</code></td><td>是</td><td>账户标识与机构名（任意，不依赖版式）。</td></tr>
+<tr><td><code>broker_country</code></td><td>是</td><td><b>券商/账户所在司法辖区</b>（US/HK/SG/JP…）。用于美资券商 CRS 判断。</td></tr>
+<tr><td><code>country</code></td><td>是</td><td><b>所得来源国家/地区</b>（美股/美国来源→US，港股/香港来源→HK…）。用于分国抵免/分国口径。</td></tr>
+<tr><td><code>currency</code></td><td>是</td><td>原币 ISO；必须在 FX JSON 有汇率，否则脚本报错。</td></tr>
+<tr><td><code>tax_category</code></td><td>是</td><td><code>property_transfer</code> / <code>dividend</code> / <code>interest</code> / <code>occasional</code> / <code>excluded</code>。</td></tr>
+<tr><td><code>asset_type</code></td><td>否</td><td>stock / option / fund / cash / bond / other。</td></tr>
+<tr><td><code>code</code> / <code>name</code></td><td>否</td><td>原文代码与名称，便于核对。</td></tr>
+<tr><td><code>date</code></td><td>是</td><td><code>YYYY-MM-DD</code>，所得实现/确认日；统计期按此过滤。</td></tr>
+<tr><td><code>proceeds</code></td><td>条件</td><td>财产转让：<b>卖出净收入</b>（扣佣金/印花税/平台费/交易征费后的到账额），原币正数。</td></tr>
+<tr><td><code>cost_basis</code></td><td>条件</td><td>财产转让：<b>原值</b>（含买入费用/税），原币正数；与 proceeds 成对。</td></tr>
+<tr><td><code>reported_pnl</code></td><td>条件</td><td>仅当账单只列已实现净盈亏、无买卖拆项时填来源列示值（可负）；若同时填了 proceeds+cost，必须与差值一致（容差 0.01）。脚本标 <code>source_reported_pnl</code>。</td></tr>
+<tr><td><code>income</code></td><td>条件</td><td>股息/利息/偶然所得：<b>税前金额</b>（不扣代收股息费/手续费），原币正数。</td></tr>
+<tr><td><code>foreign_tax</code></td><td>否</td><td>账单明确列示的境外已预扣所得税（不是 ADR fee/佣金/手续费）。</td></tr>
+<tr><td><code>tag</code> / <code>note</code></td><td>否</td><td>如 <code>reward_stock</code>、<code>promo_cash</code>；备注写依据/歧义，不能伪装原始成本。</td></tr>
+<tr><td><code>source_file</code></td><td>是</td><td>来源文件相对路径/文件名，与提取输出或原账单对应。</td></tr>
+<tr><td><code>source_page</code></td><td>是</td><td>页码（如 1 或 2-3）。</td></tr>
+<tr><td><code>source_quote</code></td><td>是</td><td>能复核该行原始金额的原文片段；<b>无原文不入账</b>（脚本必填校验）。</td></tr>
+</tbody></table>
+<div class="warn"><b>禁止手算/手填结果：</b>台账里没有“折人民币/税额/合计”列，也不能在备注里用手算值覆盖；脚本只认原始数值。盈亏、汇率、税、抵免、汇总全部由 <code>calc_tax.py</code> 生成。</div>
+
+<h2 id="s6">6. 脚本计算口径</h2>
+<ul>
+  <li><b>财产转让</b>：脚本计算 <code>proceeds − cost_basis</code>；乘以 <code>fx[currency]</code> 得人民币盈亏；净收益 × 20%。</li>
+  <li><b>股息/利息/偶然</b>：<code>income × fx × 20%</code>，按税前金额计税、不扣费。</li>
+  <li><b>境外已预扣税款的抵免</b>：来源国在派息时预扣了所得税才有可抵免额，没有预扣就是 0（此时按税前金额全额计税）；手续费/佣金不是税。按国家/地区算上限：抵免限额 =（该国财产转让应纳税所得额 + 该国股息/利息/偶然所得税前金额）× 20%；实际抵免取“该国境外已预扣税款”与“抵免限额”的较小值；超限结转 5 年。</li>
+  <li><b>两种口径</b>：全球年度合并互抵（默认主口径）与分国家/地区分别互抵；两份合计及差额并列在报告中。</li>
+  <li><b>券商奖励怎么定性（工具不自动判断）</b>：若被税务机关认定为<b>偶然所得</b>，按 20% 缴税（2019 年第 74 号公告：随机赠送礼品/网络红包按偶然所得）；若属于<b>价格折扣或优惠券性质</b>（折扣/折让性质的消费券、代金券、抵用券、优惠券，或佣金抵扣、费率优惠、交易返现等费用冲减），<b>不征税</b>（财税〔2011〕50 号）。开户赠股若认定为偶然所得：按 2019 年第 74 号公告与财税〔2011〕50 号第三条，以取得时市场价（外购按实际购置价、自产按市场售价）× 20% 计入偶然所得；卖出时原值无明文规定可等于该公允价值，按避免重复征税原则主张（参照 67 号公告对股权的兜底）需主管税务机关认可，否则可能原值 0 或被核定，存在重复征税风险；若属优惠性质则不征、不设成本。工具默认不计 <code>occasional</code>，也<b>不会自动把奖励改列偶然所得</b>——由你在台账中按定性结果选类别；要测算偶然所得时加 <code>--include-occasional</code>。</li>
+  <li><b>校验</b>：缺必填/证据、重复 id、缺汇率、缺成本、reported_pnl 与 proceeds−cost 不一致、日期非法 → 退出码 2，不生成半成品报告。</li>
+</ul>
+
+<h2 id="s7">7. 输出怎么读</h2>
+<table>
+<thead><tr><th style="width:25%">文件</th><th>用途与阅读要点</th></tr></thead>
+<tbody>
+<tr><td><code>report.html</code></td><td><b>主交付</b>。顶部导航；首屏三卡（全球合计/全球财产净额/分国合计）；顶部“数据质量”告警；每笔财产转让有“算式”和“来源证据”；可搜索/筛选盈利亏损；含两种口径对比、抵免表、校验清单、排除项、美资券商 CRS 提示。</td></tr>
+<tr><td><code>result.json</code></td><td>机器可读完整结果：期间、汇率、flags、台账质量、财产/其他明细（含 formula/evidence）、country_detail（抵免）、scenarios、checks、warnings、extraction 摘要。</td></tr>
+<tr><td><code>audit_property_transfer.csv</code></td><td>每笔财产转让：proceeds、cost_basis、reported_pnl、pnl_orig、pnl_cny、fx_rate、formula、source_file/page/quote。可直接在 Excel 复核。</td></tr>
+<tr><td><code>audit_income.csv</code></td><td>每笔股息/利息/偶然：income、income_cny、gross_tax_cny、foreign_tax、formula、来源证据。</td></tr>
+<tr><td><code>audit_ledger.csv</code></td><td>全部纳入计算的台账展开表（含算式、折算、证据），用于全量审计。</td></tr>
+</tbody></table>
+<p class="small">USD/HKD/SGD 等金额显示保留 2 位小数、四舍五入；原币字段和汇率均保留在 JSON/CSV，可按公式复核。</p>
+
+<h2 id="s8">8. 美资券商 / CRS 提醒</h2>
+<div class="us"><b>强制提示（会出现在 HTML 顶部、result.json 与命令行输出）：</b><br>美国与中国之间不存在 CRS 税务信息自动互换机制，相关账户信息不会通过 CRS 自动交换，请自行评估申报与合规影响。</div>
+<ul>
+  <li>触发条件：用户说明是美资券商；台账中 <code>broker_country=US</code>；命令行 <code>--us-broker</code>；或通用提取文本命中 <code>SIPC</code>/<code>FINRA</code>/<code>U.S. SEC</code>/<code>NYSE Member</code> 等美国监管词（此情形只标“疑似，需确认”，可能是香港/其他券商做美股业务，请用户确认）。</li>
+  <li>该句只说明 CRS 自动交换机制事实，不代表“无需申报”或“不会被发现”；居民个人全球纳税与申报义务仍需自行评估，必要时咨询税务专业人士。</li>
+  <li><code>broker_country</code> 与 <code>country</code> 分开：美国券商账户（broker_country=US）与在美国市场买股票（country=US）不是一回事；后者不自动等于美资券商。</li>
+</ul>
+
+<h2 id="s9">9. 零幻觉与隐私底线</h2>
+<div class="card"><ul>
+<li><b>只抄原始量，不抄结论：</b>台账只填 proceeds/cost_basis/income/foreign_tax（或来源只列净盈亏时的 reported_pnl）；不填手算人民币、税额、合计；所有计算由脚本产生并保留算式。</li>
+<li><b>无证据不入账：</b>source_file、source_page、source_quote 三项缺一即报错；原文引述应足以核对金额。</li>
+<li><b>缺失不编造：</b>缺成本/缺汇率/缺文本/扫描件 → 报错或标缺口；不按 0 成本、不猜汇率、不默认缺失月份无交易。</li>
+<li><b>密码不落盘：</b>仅从环境变量/外部文件读取，manifest 只记布尔是否匹配，不写明文密码。</li>
+<li><b>技能包无真实数据：</b>本技能内所有示例为合成数据；不要把自己的 ledger/report/密码复制进技能目录。</li>
+<li><b>报告含个人财务信息：</b>请本地保管 report.html/result.json/audit CSV 与提取文本，不公开分享。</li>
+</ul></div>
+
+<h2 id="s10">10. 限制与注意事项</h2>
+<ul>
+  <li>无 OCR：扫描图片型 PDF 仅得到 <code>empty_text</code>，需用户提供文本版/OCR 后由人归集，不得猜金额。</li>
+  <li>这是“机械计算+复核底稿”，不是税务意见；最终申报前请与主管税务机关口径核对，并由用户/顾问复核原始凭证。</li>
+  <li>年度最终申报：补税部分按该纳税年度 12 月 31 日人民币中间价（该日无报价取此前最后公布日）重算；测算期可用用户指定的汇率日并在报告标注。</li>
+  <li>所得来源国家/地区（<code>country</code>）由用户在台账中明确填写；工具不会根据券商或代码自动推断，避免把交易市场/注册地混为来源国（判定可咨询专业意见）。</li>
+  <li>年度内盈亏互抵：同时列示全球合并与分国分别两口径；官方文件对跨国家/地区互抵未明确，最终按主管税务机关口径选择。</li>
+  <li>亏损不抵股息、不跨年结转；未实现浮盈浮亏不计；直接境外账户不适用港股通/深港通免税。</li>
+  <li>券商促销现金券、开户赠股等定性有争议：价格折扣/优惠性质的消费券不征税，随机赠送可能按偶然所得 20%，最终以税务机关认定为准；默认不计，显式开关才测算，并需引用来源原文；不构成定性结论。</li>
+  <li>提取器只是一个文本/表格搬运工具：表格识别可能误判；一切金额以 source_quote 与原始月结单核对为准。</li>
+</ul>
+
+<h2 id="s11">11. 快速开始</h2>
+<pre><span class="c"># 0) 依赖</span>
+pip install -r requirements.txt
+
+<span class="c"># 1) 通用提取（任意券商目录；密码只在环境变量/外部文件）</span>
+export OVERSEAS_TAX_PDF_PASSWORDS="&lt;候选密码1&gt;,&lt;候选密码2&gt;"
+python scripts/extract_pdf.py "/path/to/statements" "/path/to/extract_out"
+<span class="c"># Windows PowerShell: $env:OVERSEAS_TAX_PDF_PASSWORDS="&lt;pwd1&gt;,&lt;pwd2&gt;"</span>
+
+<span class="c"># 2) 归集：复制模板 -> 编辑 ledger.csv（只填原始数和来源证据）</span>
+cp assets/ledger_template.csv ledger.csv
+
+<span class="c"># 3) 脚本计算并出 HTML</span>
+python scripts/calc_tax.py --ledger ledger.csv --fx-file assets/fx_example.json \
+  --start 2026-01-01 --end 2026-11-30 --out report_out \
+  --extract-manifest extract_out/manifest.json
+
+<span class="c"># 可选情景 / 美资券商:</span>
+#   --include-occasional
+#   --us-broker</pre>
+<p class="small">先用 <code>assets/ledger_template.csv</code> 的 5 行合成示例试跑可看到完整 HTML 结构；它全部是占位数据，不代表真实账户。</p>
+
+<h2 id="s12">12. 常见问题</h2>
+<h3>Q1：为什么不能直接写个券商专用解析器一键算？</h3>
+<p>那样只能服务预先写死的几家；换一家或换版式就失效且容易静默错。本技能只把 PDF 提取做成通用；归集由人/AI按原文逐笔记录并附证据；计算严格与券商无关。这样新增券商不需要改代码，也能逐笔复核。</p>
+<h3>Q2：台账里可以填我算好的盈亏/人民币/税额吗？</h3>
+<p>不可以。脚本只接受来源原始金额（proceeds/cost_basis/income/foreign_tax，或来源账单自己列示的 reported_pnl）。其他都会由算法重算；填了与拆项不一致的 reported_pnl 会报错。</p>
+<h3>Q3：月结单只有“已实现盈亏”没有买入成本/卖出收入怎么办？</h3>
+<p>如果这是账单原文明确列示的净已实现盈亏，填 <code>reported_pnl</code> 并抄原文到 <code>source_quote</code>；脚本按 <code>source_reported_pnl</code> 计并标注。不能自己估成本、也不能随便填 0 成本。能拿到成交单拆分时优先拆。</p>
+<h3>Q4：为什么报告有两个合计税额？</h3>
+<p>全球年度盈亏互抵 vs 分国家/地区分别互抵。两者在“一个市场盈利、另一个市场亏损”时会不同。报告与 JSON 同时给出，不替你选；最终以主管税务机关口径为准。</p>
+<h3>Q5：美国券商买的股票，会自动被中国税局通过 CRS 知道吗？</h3>
+<p>美国与中国之间不存在 CRS 税务信息自动互换机制，相关账户信息不会通过 CRS 自动交换。请自行评估申报与合规影响；本工具不提供规避建议，也不把“不在 CRS 自动交换”表述为无需申报。</p>
+<h3>Q6：提取文本里出现 FINRA/SIPC 一定是美国券商吗？</h3>
+<p>不一定（可能是香港/其他券商的美股业务或托管安排），所以提取清单把它们标为“疑似”，需要用户确认。台账里 <code>broker_country=US</code> 或用户明确说明才会当成确定的美资券商触发完整提醒。</p>
+<h3>Q7：为什么缺少汇率或成本时脚本直接报错？</h3>
+<p>这是有意的 fail-fast：缺汇率不得默认按 1，缺成本不得按 0；带缺口的数不应被当作可申报结果。补齐后重跑即可。</p>
+<h3>Q8：技能包是否含我的密码/账号？</h3>
+<p>不含任何真实账单、账号、密码或交易数据；模板全是合成示例。密码只在运行时由环境变量/外部文件提供，manifest 只记是否匹配，不写明文。</p>
+
+<footer>对应技能 <code>overseas-investment-tax</code>。完整字段与口径见 <code>references/通用提取与台账规范.md</code> 与 <code>references/计算口径与法规.md</code>；本说明为人类读者版，不构成税务意见。</footer>
+</div></body>
+</html>

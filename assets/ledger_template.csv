@@ -1,0 +1,7 @@
+﻿id,account,broker,broker_country,country,currency,tax_category,asset_type,code,name,date,proceeds,cost_basis,reported_pnl,income,foreign_tax,tag,note,source_file,source_page,source_quote
+example-sell-1,示例账户A,示例券商,HK,HK,HKD,property_transfer,stock,00001,示例公司,2026-06-30,12000.00,10000.00,,,,,卖出净收−原值,extracted/example_statement.pdf,1,示例月结单 — 非真实数据：卖出 00001 净收入 12000.00 成本 10000.00
+example-opt-1,示例账户A,示例券商,US,US,USD,property_transfer,option,EXAMPLE,示例期权,2026-07-15,,,250.00,,,,账单列示已实现盈亏,extracted/example_statement.pdf,2,示例月结单 — 非真实数据：平仓已实现盈亏 USD 250.00
+example-div-1,示例账户A,示例券商,US,US,USD,dividend,stock,EXAMPLE,示例公司,2026-06-02,,,,500.00,10.00,,股息税前金额与预扣税,extracted/example_statement.pdf,2,示例月结单 — 非真实数据：现金股息（税前）USD 500.00，预扣税 USD 10.00
+example-int-1,示例账户B,示例银行,HK,HK,HKD,interest,cash,,示例存款利息,2026-06-30,,,,1.00,,,,extracted/example_statement.pdf,3,示例月结单 — 非真实数据：利息 HKD 1.00
+example-promo,示例账户B,示例券商,HK,HK,HKD,occasional,cash,,活动现金券,2026-10-31,,,,100.00,,promo_cash,默认不计；如税局认定偶然所得用 --include-occasional,extracted/example_statement.pdf,4,示例月结单 — 非真实数据：活动礼包 HKD 100.00
+example-reward,示例账户C,示例券商,US,US,USD,property_transfer,stock,REWARD,开户赠股,2026-09-25,50.00,0.00,,,,reward_stock,示例：零成本赠股；若认定为偶然所得应改填 occasional 行（公允价值）并以该值作卖出成本；优惠券性质则不征,extracted/example_statement.pdf,5,示例月结单 — 非真实数据：开户赠股卖出 USD 50.00
